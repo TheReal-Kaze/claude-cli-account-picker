@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="160" viewBox="0 0 800 160" role="img" aria-label="After picking account 2, the terminal shows the chosen account. The claude-hud status line then shows the account name Work after the model and project.">
+  <rect width="800" height="160" rx="8" fill="#0c0c0c"/>
+  <path d="M0 8a8 8 0 0 1 8-8h784a8 8 0 0 1 8 8v24H0z" fill="#1f1f1f"/>
+  <text x="16" y="21" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#9d9d9d">Windows PowerShell</text>
+  <line x1="20" y1="82" x2="780" y2="82" stroke="#2b2b2b"/>
+  <g font-family="Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="15">
+    <text x="20.0" y="64" fill="#23d18b" textLength="308.0" lengthAdjust="spacingAndGlyphs">-&gt; work@example.com  -  Work  [Pro]</text>
+    <text x="20.0" y="108" fill="#61d6d6" textLength="158.4" lengthAdjust="spacingAndGlyphs">[Fable 5.2 medium]</text>
+    <text x="187.2" y="108" fill="#5a5a5a" textLength="8.8" lengthAdjust="spacingAndGlyphs">|</text>
+    <text x="204.8" y="108" fill="#f9f1a5" textLength="88.0" lengthAdjust="spacingAndGlyphs">my-project</text>
+    <text x="301.6" y="108" fill="#5a5a5a" textLength="8.8" lengthAdjust="spacingAndGlyphs">|</text>
+    <text x="319.2" y="108" fill="#8b8b8b" textLength="35.2" lengthAdjust="spacingAndGlyphs">Work</text>
+    <text x="20.0" y="134" fill="#8b8b8b" textLength="61.6" lengthAdjust="spacingAndGlyphs">Context</text>
+    <rect x="90.4" y="122" width="88.0" height="14" rx="2" fill="#2b2b2b"/>
+    <rect x="90.4" y="122" width="7.0" height="14" rx="2" fill="#23d18b"/>
+    <text x="187.2" y="134" fill="#23d18b" textLength="114.4" lengthAdjust="spacingAndGlyphs">8% (80k/1.0M)</text>
+    <text x="310.4" y="134" fill="#5a5a5a" textLength="8.8" lengthAdjust="spacingAndGlyphs">|</text>
+    <text x="328.0" y="134" fill="#8b8b8b" textLength="105.6" lengthAdjust="spacingAndGlyphs">Usage Weekly</text>
+    <rect x="442.4" y="122" width="88.0" height="14" rx="2" fill="#2b2b2b"/>
+    <rect x="442.4" y="122" width="7.0" height="14" rx="2" fill="#4f8cff"/>
+    <text x="539.2" y="134" fill="#4f8cff" textLength="17.6" lengthAdjust="spacingAndGlyphs">8%</text>
+    <text x="565.6" y="134" fill="#d4d4d4" textLength="149.6" lengthAdjust="spacingAndGlyphs">(resets in 4d 3h)</text>
+  </g>
+</svg>

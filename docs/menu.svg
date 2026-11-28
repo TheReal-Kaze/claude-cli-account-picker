@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="214" viewBox="0 0 780 214" role="img" aria-label="The account picker menu in a terminal: three accounts with their plan and weekly usage, and an option to log in to another account">
+  <rect width="780" height="214" rx="8" fill="#0c0c0c"/>
+  <path d="M0 8a8 8 0 0 1 8-8h764a8 8 0 0 1 8 8v24H0z" fill="#1f1f1f"/>
+  <text x="16" y="21" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#9d9d9d">Windows PowerShell</text>
+  <g font-family="Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="14">
+    <text xml:space="preserve" style="white-space:pre" x="16" y="62" fill="#cccccc">PS C:\Users\you&gt; <tspan fill="#f9f1a5">claude</tspan></text>
+    <text xml:space="preserve" style="white-space:pre" x="16" y="86" fill="#61d6d6">Which Claude account?  (Up/Down + Enter, or press 1-9 / N, Esc = cancel)</text>
+    <rect x="10" y="94" width="760" height="22" fill="#61d6d6"/>
+    <text xml:space="preserve" style="white-space:pre" x="16" y="110" fill="#0c0c0c">&gt; [1] you@example.com  -  You  [Max]   31% wk, resets 1d 22h</text>
+    <text xml:space="preserve" style="white-space:pre" x="16" y="134" fill="#cccccc">  [2] work@example.com  -  Work  [Pro]   8% wk, resets 4d 3h</text>
+    <text xml:space="preserve" style="white-space:pre" x="16" y="158" fill="#cccccc">  [3] team@example.com  -  Dev Team  [Team]   64% wk, resets 6h</text>
+    <text xml:space="preserve" style="white-space:pre" x="16" y="182" fill="#f9f1a5">  [N] Log in to another account (fresh setup)</text>
+  </g>
+</svg>
