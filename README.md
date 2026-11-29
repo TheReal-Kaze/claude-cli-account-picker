@@ -110,6 +110,32 @@ Create `~/.claude/picker/config.json`. These are the defaults:
 }
 ```
 
+## Starting from your home folder
+
+Claude Code asks "Is this a project you trust?" every time you start it in your home folder.
+It never remembers a Yes there, on any account. With extra accounts there is a second
+effect: `~/.claude/settings.json` (the main account's settings) is treated as that folder's
+project settings, so the prompt also warns about it and those settings get loaded.
+
+Starting inside a project folder avoids both, and trust is remembered there after one Yes
+per account. If you tend to type `claude` right after opening a terminal, you can tell the
+picker to use another folder whenever you start from home. Put the folder's path, on one
+line, in a file named `home-start-dir` inside `~/.claude/picker/`:
+
+```powershell
+Set-Content "$HOME\.claude\picker\home-start-dir" "$HOME\work" -NoNewline
+```
+
+```bash
+printf '%s' "$HOME/work" > ~/.claude/picker/home-start-dir
+```
+
+The folder is created if it is missing, and your shell is back in the home folder when
+Claude exits. Starts from any other folder are not affected. Delete the file to turn it off.
+
+Sessions started this way belong to that folder, so `--resume` there does not list sessions
+you started in the home folder before.
+
 ## Weekly usage in the menu and account name in the status line (optional)
 
 If you use the [claude-hud](https://github.com/jarrodwatts/claude-hud) status line, see

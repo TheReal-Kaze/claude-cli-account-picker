@@ -93,14 +93,32 @@ claude() {
   fi
 
   _claude_native "$dir" > "$lastf" 2>/dev/null
-  if [ "$dir" = "$HOME/.claude" ]; then command claude "$@"; return; fi
 
-  # Other accounts use the main account's skills, plugins and MCP servers.
-  local cfg="" share="$picker/account-share.mjs"
-  if [ -f "$share" ] && command -v node >/dev/null 2>&1; then cfg=$(node "$share" "$dir"); fi
-  # --mcp-config is only valid for a normal session, not for subcommands
-  case "$1" in agents|attach|auth|auto-mode|doctor|gateway|import|install|logs|mcp|plugin|plugins|purge|respawn|rm|setup-token|stop|kill|ultrareview|update|upgrade) cfg="" ;; esac
-  [[ " $* " == *"mcp-config"* ]] && cfg=""
-  if [ -n "$cfg" ]; then CLAUDE_CONFIG_DIR="$dir" command claude "$@" --mcp-config "$cfg"
-  else CLAUDE_CONFIG_DIR="$dir" command claude "$@"; fi
+  # Claude Code never remembers "Yes, I trust this folder" for the home folder. If
+  # ~/.claude/picker/home-start-dir names a folder, a start from home happens there instead.
+  local startf="$picker/home-start-dir" start="" back="" rc=0
+  if [ -f "$startf" ] && [ "$PWD" -ef "$HOME" ]; then
+    start=$(tr -d '\r\n' < "$startf")
+    case "$start" in "~"*) start="$HOME${start#\~}" ;; esac
+    if [ -n "$start" ] && command -v cygpath >/dev/null 2>&1; then start=$(cygpath -u "$start"); fi
+    if [ -n "$start" ] && mkdir -p "$start" 2>/dev/null; then
+      back="$PWD"
+      if cd "$start"; then echo "-> Starting in $start"; else back=""; fi
+    fi
+  fi
+
+  if [ "$dir" = "$HOME/.claude" ]; then
+    command claude "$@"; rc=$?
+  else
+    # Other accounts use the main account's skills, plugins and MCP servers.
+    local cfg="" share="$picker/account-share.mjs"
+    if [ -f "$share" ] && command -v node >/dev/null 2>&1; then cfg=$(node "$share" "$dir"); fi
+    # --mcp-config is only valid for a normal session, not for subcommands
+    case "$1" in agents|attach|auth|auto-mode|doctor|gateway|import|install|logs|mcp|plugin|plugins|purge|respawn|rm|setup-token|stop|kill|ultrareview|update|upgrade) cfg="" ;; esac
+    [[ " $* " == *"mcp-config"* ]] && cfg=""
+    if [ -n "$cfg" ]; then CLAUDE_CONFIG_DIR="$dir" command claude "$@" --mcp-config "$cfg"; rc=$?
+    else CLAUDE_CONFIG_DIR="$dir" command claude "$@"; rc=$?; fi
+  fi
+  [ -n "$back" ] && cd "$back"
+  return $rc
 }

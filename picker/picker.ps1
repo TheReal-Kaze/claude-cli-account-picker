@@ -108,18 +108,34 @@ function claude {
     }
 
     try { [IO.File]::WriteAllText($lastFile, $dir) } catch {}
-    if ($dir -eq "$HOME\.claude") {
-        & $exe @args            # default location, leave env untouched
-    } else {
-        $extra = @()
-        $share = "$HOME\.claude\picker\account-share.mjs"
-        if ((Test-Path $share) -and (Get-Command node -ErrorAction SilentlyContinue)) {
-            $cfg = & node $share $dir
-            $isSub = $args.Count -gt 0 -and $ClaudeSubcommands -contains $args[0]
-            if ($cfg -and -not $isSub -and -not ($args -match 'mcp-config')) { $extra = @('--mcp-config', "$cfg") }
+    # Claude Code never remembers "Yes, I trust this folder" for the home folder. If
+    # ~\.claude\picker\home-start-dir names a folder, a start from home happens there instead.
+    $moved = $false
+    $startFile = "$HOME\.claude\picker\home-start-dir"
+    if ((Test-Path $startFile) -and ((Get-Location).Path.TrimEnd('\') -eq $HOME.TrimEnd('\'))) {
+        $startDir = "$(Get-Content $startFile -Raw)".Trim()
+        if ($startDir.StartsWith('~')) { $startDir = $HOME + $startDir.Substring(1) }
+        if ($startDir) {
+            New-Item -ItemType Directory -Force $startDir | Out-Null
+            Push-Location $startDir; $moved = $true
+            Write-Host "-> Starting in $startDir" -ForegroundColor Green
         }
-        $env:CLAUDE_CONFIG_DIR = $dir
-        try { & $exe @args @extra } finally { Remove-Item Env:CLAUDE_CONFIG_DIR -ErrorAction SilentlyContinue }
     }
+
+    try {
+        if ($dir -eq "$HOME\.claude") {
+            & $exe @args            # default location, leave env untouched
+        } else {
+            $extra = @()
+            $share = "$HOME\.claude\picker\account-share.mjs"
+            if ((Test-Path $share) -and (Get-Command node -ErrorAction SilentlyContinue)) {
+                $cfg = & node $share $dir
+                $isSub = $args.Count -gt 0 -and $ClaudeSubcommands -contains $args[0]
+                if ($cfg -and -not $isSub -and -not ($args -match 'mcp-config')) { $extra = @('--mcp-config', "$cfg") }
+            }
+            $env:CLAUDE_CONFIG_DIR = $dir
+            try { & $exe @args @extra } finally { Remove-Item Env:CLAUDE_CONFIG_DIR -ErrorAction SilentlyContinue }
+        }
+    } finally { if ($moved) { Pop-Location } }
 }
 # ---------------------------------------------------------------------------
